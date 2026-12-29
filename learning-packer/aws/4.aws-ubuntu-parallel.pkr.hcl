@@ -43,7 +43,7 @@ source "amazon-ebs" "ubuntu-focal" {
 build {
   name    = "learn-packer"
   sources = [
-    "source.amazon-ebs.ubuntu",,
+    "source.amazon-ebs.ubuntu",
     "source.amazon-ebs.ubuntu-focal"
   ]
 
