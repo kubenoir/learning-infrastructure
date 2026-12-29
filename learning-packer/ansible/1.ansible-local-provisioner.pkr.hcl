@@ -4,9 +4,9 @@ variable "topping" {
 }
 
 source "docker" "ansible" {
-  image       = "<DOCKER_NAMESPACE>/ansible:6.3.0"
+  image       = "kubenoir/ansible:15.1.0"
   export_path = "packer_ansible"
-  run_command = ["-d", "-i", "-t", "--entrypoint=/bin/sh", "{{.Image}}"]
+  run_command = ["-d", "-i", "-t", "--user=root", "--entrypoint=/bin/sh", "{{.Image}}"]
 }
 
 build {
