@@ -14,7 +14,7 @@ Infrastruktúra-eszközök tanulásához készült példák gyűjteménye: Kuber
 ### learning-kubernetes
 
 - **[base](learning-kubernetes/base/):** [pod](learning-kubernetes/base/1.pod/), [ReplicaSet](learning-kubernetes/base/2.replicaset/), [Service](learning-kubernetes/base/3.services/), [Deployment](learning-kubernetes/base/4.deployment/) és [Ingress](learning-kubernetes/base/5.ingress/). A fájlnevek sorszáma adja a sorrendet.
-- **[awx-install-in-test-environment](learning-kubernetes/awx-install-in-test-environment/):** Ansible-playbookok az AWX telepítéséhez és beállításához, valamint egy Vagrant-tesztgép. A telepítő playbook a `files/pvc.yml` és a `files/awx.yml` fájlra, a tesztplaybook egy `apt` nevű szerepkörre hivatkozik; ezek nincsenek a repóban.
+- **[awx-install-in-test-environment](learning-kubernetes/awx-install-in-test-environment/):** Ansible-playbookok az AWX telepítéséhez és beállításához, valamint egy Vagrant-tesztgép. A telepítő playbook mindig a legfrissebb AWX operátort tölti le; a 2.19.1-es kiadással a telepítés módosítás nélkül nem fut végig, mert az operátor egy már nem elérhető képre (`gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0`) hivatkozik, az utolsó lépés pedig pontosan négy podot vár, miközben a migrációs feladat podja is megmarad.
 
 ### learning-packer
 
@@ -23,7 +23,7 @@ Infrastruktúra-eszközök tanulásához készült példák gyűjteménye: Kuber
 - **[vagrant](learning-packer/vagrant/):** Vagrant boxok öt lépésben, a Vagrant Cloudba való feltöltésig.
 - **[virtualBox](learning-packer/virtualBox/):** Ubuntu 20.04 telepítése ISO-ból, preseed fájllal.
 - **[proxmox](learning-packer/proxmox/):** Ubuntu 20.04 (focal) és 22.04 (jammy) sablon, mindkettő Dockerrel és anélkül.
-- **[ansible](learning-packer/ansible/):** Docker-kép beállítása az `ansible-local` provisionerrel.
+- **[ansible](learning-packer/ansible/):** a `kubenoir/ansible` Docker-kép beállítása az `ansible-local` provisionerrel.
 
 ### learning-terraform
 
@@ -42,7 +42,7 @@ A belépési pont az [env/live](learning-terraform/env/live/) mappa. A [main.tf]
 | [gitlab](learning-terraform/modules/gitlab/) | GitLab |
 | [ceph](learning-terraform/modules/ceph/) | Rook Ceph operátor és fürt |
 
-A mappában lévő [Vagrantfile](learning-terraform/Vagrantfile) egy öt gépből álló kubeadm-fürtöt ír le. Két fájlja (`configs/config-runc.toml`, `configs/checking.sh`) nincs a repóban, ezért módosítás nélkül nem fut végig.
+A mappában lévő [Vagrantfile](learning-terraform/Vagrantfile) egy öt gépből álló kubeadm-fürtöt ír le. A containerd beállítása és a fürt készenlétére váró szkript a [configs](learning-terraform/configs/) mappában van.
 
 ### learning-vagrant
 
@@ -63,14 +63,13 @@ A négy fő mappa egymástól független. Ahol a mappának részletes README-je 
 | `learning-terraform` | minikube, Terraform, `kubectl`, `bash` és `jq` | az `env/live` mappából: `terraform init`, majd `terraform plan` |
 | `learning-vagrant` | Vagrant és VirtualBox; a 17. és 18. példához Ansible | a példa mappájából: `vagrant up` |
 
-A Packer-példákat fájlonként futtasd, ne az egész mappára: az `aws`, a `docker` és a `vagrant` mappa fájljai külön-külön példák. A `4.aws-ubuntu-parallel.pkr.hcl` egy szintaktikai hiba miatt jelenleg nem fut.
+A Packer-példákat fájlonként futtasd, ne az egész mappára: az `aws`, a `docker` és a `vagrant` mappa fájljai külön-külön példák.
 
 A példák rögzített, részben régebbi verziókat használnak (például Ubuntu 16.04 és 18.04), ezért nem biztos, hogy módosítás nélkül lefutnak.
 
 ## Kitöltendő értékek
 
 - `<GITHUB_USER>`, `<TOWER_OAUTH_TOKEN>`: az AWX-példában a saját fiókod és tokened.
-- `<DOCKER_NAMESPACE>`: a [Packer Ansible-példájában](learning-packer/ansible/1.ansible-local-provisioner.pkr.hcl) egy olyan Docker-kép névtere, amelyben van Ansible.
 - `example/...`: a feltöltött vagy helyben létrehozott képek és boxok neve; írd át a sajátodra.
 - `example.org`: a Terraform-modulok mintadoménje.
 - [credentials.pkr.hcl](learning-packer/proxmox/credentials.pkr.hcl): a Proxmox címe és API-tokenje.
