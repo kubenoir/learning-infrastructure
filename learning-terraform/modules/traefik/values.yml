@@ -32,7 +32,7 @@ extraObjects:
   - apiVersion: traefik.io/v1alpha1
     kind: TLSStore
     metadata:
-      name: wildcard-cert
+      name: default
       namespace: traefik
     spec:
       defaultCertificate:

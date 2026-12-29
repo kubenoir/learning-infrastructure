@@ -73,7 +73,7 @@ A példák rögzített, részben régebbi verziókat használnak (például Ubun
 - `example/...`: a feltöltött vagy helyben létrehozott képek és boxok neve; írd át a sajátodra.
 - `example.org`: a Terraform-modulok mintadoménje.
 - [credentials.pkr.hcl](learning-packer/proxmox/credentials.pkr.hcl): a Proxmox címe és API-tokenje.
-- [certs](learning-terraform/modules/traefik/certs/): a Traefik tanúsítványának és kulcsának helye; a mellékelt két fájl nem valódi tanúsítvány.
+- [certs](learning-terraform/modules/traefik/certs/): a Traefik tanúsítványának és kulcsának helye; a mellékelt két fájl nem valódi tanúsítvány, ezért a cseréjükig a HTTPS-elérés nem működik.
 
 A kitöltött titkokat ne commitold.
 
