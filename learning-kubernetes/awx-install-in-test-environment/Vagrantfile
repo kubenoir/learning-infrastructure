@@ -117,7 +117,7 @@ Vagrant.configure("2") do |config|
             if (machine[:ssh].is_a?(Array))
                 machine[:ssh].each do |sh|
                     FileUtils.mkdir_p(sh[:ssh_key_path]) unless File.directory?(sh[:ssh_key_path])
-                    system("ssh-keygen -q -t #{sh[:key_type]} -b #{sh[:bit]} -N \'\' -f #{sh[:ssh_key_path]}/#{sh[:ssh_key_name]}") unless File.exists?("#{sh[:ssh_key_path]}/#{sh[:ssh_key_name]}")
+                    system("ssh-keygen -q -t #{sh[:key_type]} -b #{sh[:bit]} -N \'\' -f #{sh[:ssh_key_path]}/#{sh[:ssh_key_name]}") unless File.exist?("#{sh[:ssh_key_path]}/#{sh[:ssh_key_name]}")
                     node.vm.provision "shell" do |s|
                         if(File.directory?(sh[:ssh_key_path]))
                             ssh_pub_key = File.readlines("#{sh[:ssh_key_path]}/#{sh[:ssh_key_name]}.pub").first.strip
@@ -146,7 +146,7 @@ Vagrant.configure("2") do |config|
                     machine[:disk].each_with_index do |d, index|
                         disk_file_name = "disk-#{index}.vdi"
                         disk_file_path = File.join("#{vbox_default_vm_folder_path.chomp}", "#{machine[:hostname].sub("-","_")}", "disks", "#{disk_file_name}")
-                        vbox.customize ['createhd', '--filename', disk_file_path, '--variant', d[:disk_type], '--size', d[:disk_size]*1024] unless File.exists?(disk_file_path)
+                        vbox.customize ['createhd', '--filename', disk_file_path, '--variant', d[:disk_type], '--size', d[:disk_size]*1024] unless File.exist?(disk_file_path)
                         vbox.customize ['storageattach', :id, '--storagectl', 'Virtual I/O Device SCSI controller', '--port', index, '--device', 0, '--type', 'hdd', '--medium', disk_file_path]
                     end
                 end

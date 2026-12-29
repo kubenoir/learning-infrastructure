@@ -19,7 +19,7 @@ Vagrant.configure("2") do |config|
             # add disk
             disk_file = "#{test}.vdi"
             vbox.customize ['storagectl', :id, '--name', 'Virtual I/O Device SCSI controller', '--add', 'virtio-scsi', '--portcount', 4]
-            vbox.customize ['createhd', '--filename', disk_file, '--variant', "Standard", '--size', 10*1024] unless File.exists?(disk_file)
+            vbox.customize ['createhd', '--filename', disk_file, '--variant', "Standard", '--size', 10*1024] unless File.exist?(disk_file)
             vbox.customize ['storageattach', :id, '--storagectl', 'Virtual I/O Device SCSI controller', '--port', 1, '--device', 0, '--type', 'hdd', '--medium', disk_file]
         end
         # run an inline shell script
@@ -43,6 +43,6 @@ Vagrant.configure("2") do |config|
             vbox.cpus = 1
         end
         node.vm.provision "shell", inline: "apt-get update"
-        node.vm.network "private_network", ip: "192.168.56.10", auto_config: true, virtualbox_intnet: true
+        node.vm.network "private_network", ip: "192.168.56.100", auto_config: true, virtualbox_intnet: true
     end
   end
