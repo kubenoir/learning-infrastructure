@@ -16,7 +16,7 @@ cd env/live
 terraform init
 terraform plan
 find . -type f -name "*.tf" -not -path "./*/.terraform*" -not -path "./*/.git/*" -exec terraform fmt {} \;
-terraform apply -var password=password
+terraform apply
 sudo ip route add 192.168.59.20/32 via 192.168.59.106
 kubectl delete all --all --all-namespaces
 ```
