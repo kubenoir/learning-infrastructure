@@ -89,8 +89,11 @@ EOF
         #{common_provision}
 
         export IP=$(ip a show dev eth1 | awk '/inet / {print $2}' | cut -f1 -d'/')
+        # Must not overlap the node network (192.168.56.0/24), the service network
+        # (10.96.0.0/12) or the VirtualBox NAT network (10.0.2.0/24)
+        export POD_CIDR="10.244.0.0/16"
         kubeadm config images pull
-        kubeadm init --control-plane-endpoint "${IP}:6443" --apiserver-advertise-address=${IP} --pod-network-cidr=192.168.0.0/16 --upload-certs | tee join-command.txt
+        kubeadm init --control-plane-endpoint "${IP}:6443" --apiserver-advertise-address=${IP} --pod-network-cidr=${POD_CIDR} --upload-certs | tee join-command.txt
         grep -A 3 "kubeadm join" join-command.txt | head -n 3 > master-token.sh
         grep -A 3 "kubeadm join" join-command.txt | tail -n 2 > worker-token.sh
 
@@ -99,7 +102,13 @@ EOF
         chown "$(id -u):$(id -g)" "${HOME}/.kube/config"
 
         kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.1/manifests/tigera-operator.yaml
-        kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.1/manifests/custom-resources.yaml
+        curl -fsSL -o calico-custom-resources.yaml https://raw.githubusercontent.com/projectcalico/calico/v3.29.1/manifests/custom-resources.yaml
+        if [ "$(grep -c ' cidr: ' calico-custom-resources.yaml)" != "1" ]; then
+            echo "Expected exactly one IP pool CIDR in calico-custom-resources.yaml" >&2
+            exit 1
+        fi
+        sed -i "s| cidr: .*| cidr: ${POD_CIDR}|" calico-custom-resources.yaml
+        kubectl create -f calico-custom-resources.yaml
 
         bash /home/vagrant/vagrant/configs/checking.sh
 
